@@ -121,7 +121,8 @@
   root.addEventListener('online', () => scheduleFlush(100));
   root.addEventListener('pagehide', () => { if (currentQueue().length) flush(); });
   function events() { return session ? currentQueue().slice() : []; }
+  function clearSyntheticTestData() { if (!session || session.dataMode !== 'Synthetic test') return false; try { localStorage.removeItem(queueKey + ':' + session.sessionId); sessionStorage.removeItem('home-lab-session-v1'); sessionStorage.removeItem('home-lab-study-state-v1'); session = null; showStatus(config().eventsEndpoint ? 'Not configured' : 'Not configured'); return true; } catch (_) { return false; } }
   function sessionInfo() { return session ? { participantId:session.participantId,sessionId:session.sessionId,condition:session.condition,authorityLevel:session.authorityLevel,dataMode:session.dataMode } : null; }
-  root.HomeLabResearch = { beginSession, track, flush, status, events, sessionInfo };
+  root.HomeLabResearch = { beginSession, track, flush, status, events, sessionInfo, clearSyntheticTestData };
   showStatus(status());
 })(window);
